@@ -248,15 +248,18 @@ def plot_region_populations(cleaned_countries):
         region = country["region"]
         population = country["population"]
 
-        if isinstance(region, str) and region != "Not available" and isinstance(population, int):
-            if region in region_population:
-                region_population[region] += population
+        if isinstance(region, str) and region != "Not available":
+            if region in region_count:
+                region_count[region] += 1
             else:
-                region_population[region] = population
-        if region in region_count:
-            region_count[region] += 1
-        else:
-            region_count[region] = 1
+                region_count[region] = 1
+            
+            if isinstance(population, int):
+                if region in region_population:
+                    region_population[region] += population
+                else:
+                    region_population[region] = population
+
 
     labels = list(region_population.keys())
     values = list(region_population.values())
