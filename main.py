@@ -2,6 +2,7 @@
 import difflib
 import requests
 import os
+import matplotlib.pyplot as plt
 
 api_url = "https://api.restcountries.com/countries/v5"
 api_key = os.environ.get("rcs_key")
@@ -236,3 +237,57 @@ def explore(cleaned_countries):
 if __name__ == "__main__":
     cleaned_countries = main()
     explore(cleaned_countries)
+
+#Extenstion A Plotting the populations by regions of the world using matplotlib
+
+region_population = {}
+region_count = {}
+
+
+for country in cleaned_countries:
+    region = country["region"]
+    population = country["population"]
+
+    if isinstance(region, str) and region != "Not available" and isinstance(population, int):
+        if region in region_population:
+            region_population[region] += population
+        else:
+            region_population[region] = population
+    if region in region_count:
+        region_count[region] += 1
+    else:
+        region_count[region] = 1
+
+labels = list(region_population.keys())
+values = list(region_population.values())
+counts = [region_count[region] for region in labels]
+
+bars = plt.bar(labels, values, color='green')
+
+for bar, count in zip(bars, counts):
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height(), 
+        str(count),
+        ha='center',
+        va='bottom',
+        color='black',
+        fontweight='bold'
+    )
+plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
+plt.xlabel("Region")
+plt.ylabel("Population (bn)")
+plt.title("Populations by World Regions")
+plt.figtext(
+    0.5, 0.01,
+    "Numbers above bars = # of countries orterritories",
+    ha="center",
+    fontsize=9
+)
+plt.tight_layout()
+plt.savefig("World_populations.png")  # Save the chart as a PNG file
+plt.show()
+
+
+
+
