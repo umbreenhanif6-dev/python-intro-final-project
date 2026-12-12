@@ -280,7 +280,7 @@ def plot_region_populations(cleaned_countries):
     plt.title("Populations by World Regions")
     plt.figtext(
         0.5, 0.01,
-        "Numbers above bars = # of countries orterritories",
+        "Numbers above bars = # of countries/territories",
         ha="center",
         fontsize=9
     )
