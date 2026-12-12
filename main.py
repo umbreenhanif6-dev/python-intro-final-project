@@ -233,11 +233,6 @@ def explore(cleaned_countries):
 
         else:
             print("That is not a valid choice. Try again.")
-
-if __name__ == "__main__":
-    cleaned_countries = main()
-    explore(cleaned_countries)
-
 #Extenstion A Plotting the populations by regions of the world using matplotlib
 def plot_region_populations(cleaned_countries):
     region_population = {}
@@ -291,7 +286,11 @@ def plot_region_populations(cleaned_countries):
     plt.savefig("World_populations.png")  # Save the chart as a PNG file
     plt.show()
 
-plot_region_populations(cleaned_countries)
+
+if __name__ == "__main__":
+    cleaned_countries = main()
+    explore(cleaned_countries)
+    plot_region_populations(cleaned_countries)
 
 
 
