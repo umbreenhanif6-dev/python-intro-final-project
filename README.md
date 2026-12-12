@@ -69,3 +69,8 @@ Options 1-4 will return to the main menu for the next selection until user types
 
 Created a bar chart which depicts the populations by regions of the world. Created two dictionaries. One to store 
 numeric value of total populations by regions of the world, the second to store the number of countries and/or territories of the regions. Population is depicted by the bllion. Chart is easy to interpret and gives a clear visualization of the variance in populatioms. 
+
+## Video link for my project 
+
+https://www.loom.com/share/7b08b06165c94e3baed33d27fc4c8154
+A 5 minute walkthrough of my code, working the program, and explanation of the extension 

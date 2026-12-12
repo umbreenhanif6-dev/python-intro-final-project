@@ -130,7 +130,7 @@ def main():
     return cleaned_countries
 
       
-""" This is the actual code for Explore the World, beginnig with a border. 
+""" This is the actual code for Explore the World, beginning with a border. 
 This is a simple command-line interface for exploring 
 country data."""
 def print_pretty_border(text):
